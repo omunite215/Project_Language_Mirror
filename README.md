@@ -1,267 +1,357 @@
-# 🪞 Language Mirror
+<a id="readme-top"></a>
 
-> **An immersive AI-powered language tutor that helps you learn by conversing with native speakers in authentic regional dialects.**
+[![Contributors][contributors-shield]][contributors-url]
+[![Forks][forks-shield]][forks-url]
+[![Stargazers][stars-shield]][stars-url]
+[![Issues][issues-shield]][issues-url]
+[![MIT License][license-shield]][license-url]
+[![LinkedIn][linkedin-shield]][linkedin-url]
 
-Built for the **AI Partner Catalyst: Accelerate Innovation** 🏆
+<div align="center">
+  <h1>Language Mirror</h1>
+  <p><b>Practice speaking a language out loud with an AI tutor who has a hometown, a personality, and no patience for fake praise.</b></p>
+  <p>
+    <a href="#usage"><strong>See It in Action »</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/omunite215/Project_Language_Mirror/issues/new?labels=bug">Report Bug</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/omunite215/Project_Language_Mirror/issues/new?labels=enhancement">Request Feature</a>
+  </p>
+</div>
 
-<img width="1919" height="926" alt="image" src="https://github.com/user-attachments/assets/82a579b8-64c0-4be2-9fdc-ba45db710a07" />
-<img width="1913" height="917" alt="image" src="https://github.com/user-attachments/assets/c31e66fc-12ec-4c05-8227-93afcc8cfb88" />
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li><a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#built-with">Built With</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+      </ul>
+    </li>
+    <li><a href="#features">Features</a>
+      <ul>
+        <li><a href="#languages-and-tutors">Languages and Tutors</a></li>
+        <li><a href="#security">Security</a></li>
+      </ul>
+    </li>
+    <li><a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#tests">Tests</a></li>
+        <li><a href="#deployment">Deployment</a></li>
+      </ul>
+    </li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
 
+## About The Project
 
----
+<p align="center"><img src="frontend/public/demo-dark.png" alt="Language Mirror in dark mode: a spoken Italian phrase, a correction, and a reply from Sofia, the tutor from Florence" width="800" /></p>
 
-## ✨ Features
+Language Mirror is a voice-first language tutor for Italian, Spanish, French, German, and Japanese. You pick a regional dialect, speak into your microphone, and the tutor transcribes what you said, corrects it, and answers out loud with English subtitles.
 
-### 🎯 Core Experience
-- **Real-time voice conversations** - Speak naturally and get instant feedback
-- **Native accent responses** - Hear responses in authentic regional dialects using ElevenLabs Multilingual v2
-- **Honest tutor feedback** - Not a cheerleader! Get real corrections and constructive criticism
-- **Language mismatch detection** - Automatically detects if you're speaking the wrong language
-- **Live subtitles** - See translations in real-time as you converse
+It is for learners who already know some vocabulary but freeze when they have to speak. Each of the 15 tutors has a region, a way of talking, and a standing order to be honest: if you got it wrong, they say so and explain why.
 
-### 🌍 Supported Languages & Dialects
+Built for the **AI Partner Catalyst: Accelerate Innovation** hackathon with Google Cloud and ElevenLabs.
+
+> **Status:** the hosted demo is paused because its API quotas are used up. To try the app, run it locally with your own keys.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Built With
+
+**Frontend**
+
+[![Next][Next-badge]][Next-url]
+[![React][React-badge]][React-url]
+[![TypeScript][TS-badge]][TS-url]
+[![MUI][MUI-badge]][MUI-url]
+[![GSAP][GSAP-badge]][GSAP-url]
+[![React Query][RQ-badge]][RQ-url]
+[![Bun][Bun-badge]][Bun-url]
+
+**Backend**
+
+[![Python][Python-badge]][Python-url]
+[![FastAPI][FastAPI-badge]][FastAPI-url]
+[![Google Gemini][Gemini-badge]][Gemini-url]
+[![Google Cloud][GCP-badge]][GCP-url]
+[![ElevenLabs][ElevenLabs-badge]][ElevenLabs-url]
+[![Docker][Docker-badge]][Docker-url]
+[![Pytest][Pytest-badge]][Pytest-url]
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Architecture
+
+<p align="center"><img src="frontend/public/architecture.png" alt="Architecture diagram: the Next.js browser app sends recorded audio to a FastAPI backend, which calls Google Speech-to-Text, Google Cloud Translation, Gemini, and ElevenLabs, then streams results back over server-sent events" width="900" /></p>
+
+One recording is one `POST /converse` request. The backend runs five steps and streams each result as a server-sent event, so the transcript appears before the voice is ready:
+
+1. **Transcribe** the audio with Google Speech-to-Text.
+2. **Check the language** with Google Cloud Translation. If you spoke the wrong one, the tutor calls it out and Gemini is never called.
+3. **Write the reply** with Gemini, using the tutor's persona and the last two turns.
+4. **Translate** the reply into English subtitles.
+5. **Synthesize** the reply as speech with ElevenLabs.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Features
+
+- **Spoken conversations.** Record in the browser and hear the tutor answer.
+- **Honest corrections.** One main correction per turn, with the reason behind it.
+- **Wrong-language detection.** Speak English in an Italian lesson and the tutor asks you to try again.
+- **English subtitles** under every reply, plus cultural notes when they are relevant.
+- **Live progress** for each step while the tutor is thinking.
+- **Model fallback.** If one Gemini model is out of quota or unavailable, the next one is tried.
+- **Dark, light, and system themes**, with a layout that works on phones and desktops.
+
+### Languages and Tutors
 
 | Language | Dialects | Tutors |
-|----------|----------|--------|
-| 🇮🇹 Italian | Tuscan, Roman, Neapolitan | Sofia, Marco, Giuseppe |
-| 🇪🇸 Spanish | Castilian, Mexican, Argentine | Carmen, Carlos, Martín |
-| 🇫🇷 French | Parisian, Quebec, Southern | Amélie, Jean-Pierre, Pierre |
-| 🇩🇪 German | Hochdeutsch, Bavarian, Austrian | Anna, Hans, Wolfgang |
-| 🇯🇵 Japanese | Tokyo, Osaka, Kyoto | Yuki, Kenji, Haruka |
+| --- | --- | --- |
+| Italian | Tuscan, Roman, Neapolitan | Sofia, Marco, Giuseppe |
+| Spanish | Castilian, Mexican, Argentine | Carmen, Carlos, Martín |
+| French | Parisian, Quebec, Southern | Amélie, Jean-Pierre, Pierre |
+| German | Hochdeutsch, Bavarian, Austrian | Anna, Hans, Wolfgang |
+| Japanese | Tokyo, Osaka, Kyoto | Yuki, Kenji, Haruka |
 
-### 🎭 Humanistic Tutor Personas
-Each tutor has a unique personality:
-- **Sofia (Tuscan)** - Cultured art historian, high standards, direct feedback
-- **Marco (Roman)** - Street-smart, uses Roman slang, laughs at your mistakes
-- **Kenji (Osaka)** - Comedian, blunt Osaka humor, says "Wrong wrong!" playfully
-- *...and 12 more unique personalities!*
+Dialect shows up in each tutor's vocabulary, slang, and personality. The 15 tutors share three ElevenLabs voices.
 
----
+### Security
 
-## 🏗️ Architecture
+- API keys stay on the server. The browser only talks to the FastAPI backend.
+- CORS allows named origins only, and never with credentials.
+- `/greeting` and `/converse` are limited to 20 requests per minute per IP, and forged `X-Forwarded-For` values are ignored.
+- Uploads are capped at 10 MB and must be WebM audio. Languages come from a fixed list.
+- Learner speech is sent to Gemini as data, separate from the system instructions, and replies must match a JSON schema.
+- Transcripts and conversation history are kept out of server logs and URLs, and upstream errors are never shown to clients.
+- Both apps send a Content Security Policy, HSTS, and anti-framing headers. The container runs as a non-root user.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      Frontend (Bun + Next.js)               │
-│  • Real-time audio recording    • GSAP animations           │
-│  • Material UI components       • Dark/Light/System themes  │
-│  • React Query caching          • Responsive design         │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼ SSE (Server-Sent Events)
-┌─────────────────────────────────────────────────────────────┐
-│                    Backend (FastAPI + Python)               │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │   Google    │  │   Google    │  │      Google         │ │
-│  │ Speech-to-  │  │  Translate  │  │      Gemini         │ │
-│  │    Text     │  │     API     │  │       API           │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-│                                                             │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │              ElevenLabs Multilingual v2              │   │
-│  │           (Native accent voice synthesis)            │   │
-│  └─────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    Google Cloud Platform                     │
-│         Cloud Run │ Speech API │ Translate API              │
-└─────────────────────────────────────────────────────────────┘
-```
+The API has no user accounts, so anyone who can reach a public deployment can spend its quota. Set billing limits with each provider before you deploy.
 
----
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 🚀 Tech Stack
-
-### Frontend
-| Technology | Purpose |
-|------------|---------|
-| ⚡ **Bun** | Ultra-fast JavaScript runtime & package manager |
-| **Next.js 15** | React framework with App Router |
-| **TypeScript** | Type-safe development |
-| **Material UI v6** | Google's Material Design components |
-| **GSAP** | Professional-grade animations |
-| **React Query** | Server state management & caching |
-| **Xior** | Lightweight HTTP client (2kb) |
-
-### Backend
-| Technology | Purpose |
-|------------|---------|
-| **Python 3.11** | Backend runtime |
-| **FastAPI** | High-performance async API framework |
-| **Google Cloud Speech-to-Text** | Voice transcription |
-| **Google Cloud Translate** | Real-time translation & language detection |
-| **Google Gemini API** | AI-powered conversation & grammar correction |
-| **ElevenLabs API** | Multilingual voice synthesis |
-| **SSE (Server-Sent Events)** | Real-time progress streaming |
-
-### Infrastructure
-| Service | Purpose |
-|---------|---------|
-| **Google Cloud Run** | Serverless backend hosting |
-| **Vercel** | Frontend hosting (optional) |
-
----
-
-## 📦 Installation
+## Getting Started
 
 ### Prerequisites
-- [Bun](https://bun.sh/) v1.0+ (for frontend)
-- [Python](https://python.org/) 3.11+ (for backend)
-- [Google Cloud Account](https://console.cloud.google.com/)
-- [ElevenLabs Account](https://elevenlabs.io/)
 
-### Backend Setup
+- [Bun](https://bun.sh) 1.3+ and [Node.js](https://nodejs.org) 20.9+
+- [Python](https://www.python.org) 3.11+
+- A [Google Cloud](https://console.cloud.google.com) project with the Speech-to-Text and Cloud Translation APIs enabled, and a service account key
+- A [Gemini API key](https://aistudio.google.com/apikey)
+- An [ElevenLabs](https://elevenlabs.io) API key
+
+### Installation
+
+1. Clone the repo.
+
+   ```bash
+   git clone https://github.com/omunite215/Project_Language_Mirror.git
+   cd Project_Language_Mirror
+   ```
+
+2. Start the backend. It runs on `http://localhost:8080`.
+
+   ```bash
+   cd backend
+   python -m venv venv
+   source venv/bin/activate   # Windows: venv\Scripts\activate
+   pip install -r requirements.txt
+   cp .env.example .env       # then add your keys
+   python main.py
+   ```
+
+3. In a second terminal, start the frontend. It runs on `http://localhost:3000`.
+
+   ```bash
+   cd frontend
+   bun install
+   cp .env.example .env.local
+   bun dev
+   ```
+
+**Backend variables** (`backend/.env`)
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `GOOGLE_CLOUD_PROJECT` | Yes | Google Cloud project ID |
+| `GOOGLE_APPLICATION_CREDENTIALS` | Locally | Path to the service account JSON file |
+| `GEMINI_API_KEY` | Yes | Tutor replies |
+| `ELEVENLABS_API_KEY` | Yes | Tutor voices |
+| `ALLOWED_ORIGINS` | In production | Comma-separated origins allowed to call the API |
+| `ENABLE_DOCS` | No | `true` serves Swagger UI at `/docs` |
+| `GEMINI_MODELS` | No | Comma-separated models to try, in order |
+| `TRUSTED_PROXY_HOPS` | No | Proxies that append to `X-Forwarded-For`. Defaults to 1 on Cloud Run, 0 elsewhere |
+
+**Frontend variable** (`frontend/.env.local`): `NEXT_PUBLIC_API_URL` is the backend URL. It is read at build time.
+
+### Tests
+
+The backend tests fake every paid API, so they need no keys.
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/Project_Language_Mirror.git
-cd Project_Language_Mirror/backend
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Set up environment variables
-cp .env.example .env
-# Edit .env with your API keys
-
-# Run the server
-python main.py
+cd backend
+pip install -r requirements-dev.txt
+pytest
 ```
-
-### Frontend Setup
 
 ```bash
-cd Project_Language_Mirror/frontend
-
-# Install dependencies with Bun (blazing fast!)
-bun install
-
-# Set up environment variables
-cp .env.example .env.local
-# Edit .env.local with your backend URL
-
-# Run development server
-bun dev
+cd frontend
+bun run typecheck
+bun run lint
+bun run build
 ```
 
----
+### Deployment
 
-## ⚙️ Environment Variables
+**Backend on Google Cloud Run.** Store both keys in [Secret Manager](https://cloud.google.com/run/docs/configuring/services/secrets) first, so they never appear in the service configuration.
 
-### Backend (`.env`)
-```env
-GOOGLE_CLOUD_PROJECT=your-project-id
-GOOGLE_APPLICATION_CREDENTIALS=./service-account.json
-GEMINI_API_KEY=your-gemini-api-key
-ELEVENLABS_API_KEY=your-elevenlabs-api-key
-```
-
-### Frontend (`.env.local`)
-```env
-NEXT_PUBLIC_API_URL=http://localhost:8080
-```
-
----
-
-## 🎮 Usage
-
-1. **Select a language** - Choose from Italian, Spanish, French, German, or Japanese
-2. **Pick a dialect** - Each language has 3 regional dialects with unique accents
-3. **Meet your tutor** - Click the speaker icon to hear their greeting
-4. **Start speaking** - Tap the microphone and speak in your target language
-5. **Get feedback** - Receive honest corrections and hear native responses
-6. **Keep practicing** - The tutor remembers your conversation context!
-
----
-
-## 🎨 UI Features
-
-- **🌙 Dark/Light/System themes** - Automatic theme switching
-- **📱 Fully responsive** - Works on mobile, tablet, and desktop
-- **✨ Smooth animations** - GSAP-powered entrance/exit animations
-- **🎤 Audio visualizer** - Real-time audio bars while recording
-- **📊 Progress indicator** - Step-by-step processing status
-- **⚠️ Smart error handling** - User-friendly error toasts with retry
-
----
-
-## 🔧 API Endpoints
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/health` | GET | Health check |
-| `/languages` | GET | List all supported languages |
-| `/dialects/{language}` | GET | Get dialects for a language |
-| `/greeting` | GET | Get tutor's greeting |
-| `/converse` | POST | Main conversation endpoint (SSE) |
-
----
-
-## 📈 Performance Optimizations
-
-- **Connection pooling** - Reuses HTTP clients for API calls
-- **Rate limiting** - 20 requests/minute per IP
-- **Aggressive caching** - React Query prevents duplicate fetches
-- **Lazy audio loading** - Greeting audio only loads on demand
-- **Optimized prompts** - Minimal token usage for Gemini API
-
----
-
-## 🚀 Deployment
-
-### Backend (Google Cloud Run)
 ```bash
+cd backend
 gcloud run deploy language-mirror-api \
   --source . \
-  --platform managed \
   --region us-central1 \
   --allow-unauthenticated \
-  --set-env-vars "GEMINI_API_KEY=xxx,ELEVENLABS_API_KEY=xxx"
+  --max-instances 2 \
+  --set-env-vars "ALLOWED_ORIGINS=https://your-frontend.example" \
+  --set-secrets "GEMINI_API_KEY=gemini-api-key:latest,ELEVENLABS_API_KEY=elevenlabs-api-key:latest"
 ```
 
-### Frontend (Vercel)
+**Frontend on Vercel.** Set `NEXT_PUBLIC_API_URL` to the Cloud Run URL in the project settings, then:
+
 ```bash
+cd frontend
 bunx vercel --prod
 ```
 
----
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 🏆 Hackathon Highlights
+## Usage
 
-- **5 languages, 15 unique dialect voices** - Authentic regional accents
-- **Real-time language detection** - Catches wrong language immediately  
-- **Humanistic AI tutors** - Personalities, not chatbots
-- **Honest feedback system** - Real corrections, not constant praise
-- **Production-ready** - Rate limiting, error handling, graceful degradation
+<p align="center"><img src="frontend/public/demo-light.png" alt="Language Mirror in light mode, showing the conversation panel, tutor card, and microphone button" width="800" /></p>
 
----
+1. Choose a language and dialect from the picker in the header.
+2. Press the speaker icon on the tutor card to hear their greeting.
+3. Tap the microphone, speak, and tap again to stop.
+4. Read the correction under your message, then listen to the reply.
+5. Keep going. The tutor remembers your last two exchanges.
 
-## 📄 License
+Use a recent version of Chrome, Edge, or Firefox. Recording needs HTTPS or `localhost`.
 
-MIT License - feel free to use this for your own projects!
+| Endpoint | Method | Description |
+| --- | --- | --- |
+| `/health` | GET | Service status and version |
+| `/languages` | GET | All languages with their dialects |
+| `/dialects/{language}` | GET | Dialects and tutor personalities for one language |
+| `/greeting` | GET | A tutor's greeting, with audio when `include_audio=true` |
+| `/converse` | POST | One spoken turn, answered as a server-sent event stream |
 
----
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 👥 Team
+## Contributing
 
-Built with ❤️ for the Google Cloud + ElevenLabs Hackathon
+Contributions make the open-source community a great place to learn and build. Any contributions you make are **greatly appreciated**.
 
----
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a pull request
 
-## 🙏 Acknowledgments
+See the [open issues](https://github.com/omunite215/Project_Language_Mirror/issues) for proposed features and known issues.
 
-- [Google Cloud](https://cloud.google.com/) - Speech, Translate, and Gemini APIs
-- [ElevenLabs](https://elevenlabs.io/) - Incredible multilingual voice synthesis
-- [Anthropic Claude](https://anthropic.com/) - AI pair programming assistant
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
----
+## License
 
-<p align="center">
-  <b>🪞 Language Mirror - Learn languages the way they're really spoken 🪞</b>
-</p>
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Contact
+
+Om Patel
+
+[![GitHub][github-shield]][github-url]
+[![LinkedIn][linkedin-shield]][linkedin-url]
+[![Instagram][instagram-shield]][instagram-url]
+[![Portfolio][portfolio-shield]][portfolio-url]
+[![Email][email-shield]][email-url]
+
+Project link: [https://github.com/omunite215/Project_Language_Mirror](https://github.com/omunite215/Project_Language_Mirror)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Acknowledgments
+
+- [Google Cloud](https://cloud.google.com) for Speech-to-Text, Translation, and Gemini
+- [ElevenLabs](https://elevenlabs.io) for multilingual voice synthesis
+- [Anthropic Claude](https://www.anthropic.com) for pair programming
+- [Best README Template](https://github.com/othneildrew/Best-README-Template)
+- [Shields.io](https://shields.io)
+- [Simple Icons](https://simpleicons.org) for tech-stack logos
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<div align="center">
+  <br />
+  <img src="frontend/public/mylogo.png" alt="Om Patel logo" width="200" />
+  <p><sub>Built by Om Patel</sub></p>
+</div>
+
+[contributors-shield]: https://img.shields.io/github/contributors/omunite215/Project_Language_Mirror.svg?style=for-the-badge
+[contributors-url]: https://github.com/omunite215/Project_Language_Mirror/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/omunite215/Project_Language_Mirror.svg?style=for-the-badge
+[forks-url]: https://github.com/omunite215/Project_Language_Mirror/network/members
+[stars-shield]: https://img.shields.io/github/stars/omunite215/Project_Language_Mirror.svg?style=for-the-badge
+[stars-url]: https://github.com/omunite215/Project_Language_Mirror/stargazers
+[issues-shield]: https://img.shields.io/github/issues/omunite215/Project_Language_Mirror.svg?style=for-the-badge
+[issues-url]: https://github.com/omunite215/Project_Language_Mirror/issues
+[license-shield]: https://img.shields.io/github/license/omunite215/Project_Language_Mirror.svg?style=for-the-badge
+[license-url]: https://github.com/omunite215/Project_Language_Mirror/blob/main/LICENSE
+[github-shield]: https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white
+[github-url]: https://github.com/omunite215
+[linkedin-shield]: https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white
+[linkedin-url]: https://www.linkedin.com/in/om-patel-ai
+[instagram-shield]: https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white
+[instagram-url]: https://www.instagram.com/_21omp/
+[portfolio-shield]: https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white
+[portfolio-url]: https://portfolio-jade-gamma-13.vercel.app
+[email-shield]: https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white
+[email-url]: mailto:omunite21@gmail.com
+
+[Next-badge]: https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
+[Next-url]: https://nextjs.org
+[React-badge]: https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
+[React-url]: https://react.dev
+[TS-badge]: https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white
+[TS-url]: https://www.typescriptlang.org
+[MUI-badge]: https://img.shields.io/badge/MUI_9-007FFF?style=for-the-badge&logo=mui&logoColor=white
+[MUI-url]: https://mui.com
+[GSAP-badge]: https://img.shields.io/badge/GSAP-0AE448?style=for-the-badge&logo=gsap&logoColor=black
+[GSAP-url]: https://gsap.com
+[RQ-badge]: https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=reactquery&logoColor=white
+[RQ-url]: https://tanstack.com/query
+[Bun-badge]: https://img.shields.io/badge/Bun-000000?style=for-the-badge&logo=bun&logoColor=white
+[Bun-url]: https://bun.sh
+[Python-badge]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
+[Python-url]: https://www.python.org
+[FastAPI-badge]: https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white
+[FastAPI-url]: https://fastapi.tiangolo.com
+[Gemini-badge]: https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white
+[Gemini-url]: https://ai.google.dev
+[GCP-badge]: https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white
+[GCP-url]: https://cloud.google.com
+[ElevenLabs-badge]: https://img.shields.io/badge/ElevenLabs-000000?style=for-the-badge&logo=elevenlabs&logoColor=white
+[ElevenLabs-url]: https://elevenlabs.io
+[Docker-badge]: https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
+[Docker-url]: https://www.docker.com
+[Pytest-badge]: https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white
+[Pytest-url]: https://pytest.org
