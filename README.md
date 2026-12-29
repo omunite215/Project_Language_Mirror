@@ -11,7 +11,7 @@
   <h1>Language Mirror</h1>
   <p><b>Practice speaking a language out loud with an AI tutor who has a hometown, a personality, and no patience for fake praise.</b></p>
   <p>
-    <a href="#usage"><strong>See It in Action »</strong></a>
+    <a href="https://youtu.be/PTNjjaommXQ"><strong>View Demo »</strong></a>
     &nbsp;·&nbsp;
     <a href="https://github.com/omunite215/Project_Language_Mirror/issues/new?labels=bug">Report Bug</a>
     &nbsp;·&nbsp;
@@ -52,7 +52,9 @@
 
 ## About The Project
 
-<p align="center"><img src="frontend/public/demo-dark.png" alt="Language Mirror in dark mode: a spoken Italian phrase, a correction, and a reply from Sofia, the tutor from Florence" width="800" /></p>
+<p align="center"><a href="https://youtu.be/PTNjjaommXQ"><img src="frontend/public/demo-video.jpg" alt="Watch the Language Mirror demo video: a learner says Come stai and Sofia, the tutor from Florence, gives feedback" width="800" /></a></p>
+
+<p align="center"><a href="https://youtu.be/PTNjjaommXQ">Watch the 3-minute demo on YouTube</a></p>
 
 Language Mirror is a voice-first language tutor for Italian, Spanish, French, German, and Japanese. You pick a regional dialect, speak into your microphone, and the tutor transcribes what you said, corrects it, and answers out loud with English subtitles.
 
@@ -60,7 +62,7 @@ It is for learners who already know some vocabulary but freeze when they have to
 
 Built for the **AI Partner Catalyst: Accelerate Innovation** hackathon with Google Cloud and ElevenLabs.
 
-> **Status:** the hosted demo is paused because its API quotas are used up. To try the app, run it locally with your own keys.
+> **Status:** the hosted app is paused because its API quotas are used up. Watch the [demo video](https://youtu.be/PTNjjaommXQ), or run the app locally with your own keys.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
