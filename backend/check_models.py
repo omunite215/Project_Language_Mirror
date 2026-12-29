@@ -1,12 +1,13 @@
-import google.generativeai as genai
 import os
+
 from dotenv import load_dotenv
+from google import genai
 
 load_dotenv()
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 print("Available models for generateContent:")
 print("-" * 50)
-for model in genai.list_models():
-    if 'generateContent' in model.supported_generation_methods:
+for model in client.models.list():
+    if "generateContent" in (model.supported_actions or []):
         print(f"  {model.name}")
