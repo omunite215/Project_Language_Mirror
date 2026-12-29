@@ -129,22 +129,36 @@ export const darkTheme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 12,
-        },
-        standardError: {
-          backgroundColor: "rgba(239, 68, 68, 0.1)",
-          border: "1px solid rgba(239, 68, 68, 0.3)",
-        },
-        standardWarning: {
-          backgroundColor: "rgba(245, 158, 11, 0.1)",
-          border: "1px solid rgba(245, 158, 11, 0.3)",
-        },
-        standardSuccess: {
-          backgroundColor: "rgba(34, 197, 94, 0.1)",
-          border: "1px solid rgba(34, 197, 94, 0.3)",
-        },
-        standardInfo: {
-          backgroundColor: "rgba(99, 102, 241, 0.1)",
-          border: "1px solid rgba(99, 102, 241, 0.3)",
+          variants: [
+            {
+              props: { severity: "error" },
+              style: {
+                backgroundColor: "rgba(239, 68, 68, 0.1)",
+                border: "1px solid rgba(239, 68, 68, 0.3)",
+              },
+            },
+            {
+              props: { severity: "warning" },
+              style: {
+                backgroundColor: "rgba(245, 158, 11, 0.1)",
+                border: "1px solid rgba(245, 158, 11, 0.3)",
+              },
+            },
+            {
+              props: { severity: "success" },
+              style: {
+                backgroundColor: "rgba(34, 197, 94, 0.1)",
+                border: "1px solid rgba(34, 197, 94, 0.3)",
+              },
+            },
+            {
+              props: { severity: "info" },
+              style: {
+                backgroundColor: "rgba(99, 102, 241, 0.1)",
+                border: "1px solid rgba(99, 102, 241, 0.3)",
+              },
+            },
+          ],
         },
       },
     },
@@ -186,22 +200,36 @@ export const lightTheme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 12,
-        },
-        standardError: {
-          backgroundColor: "rgba(239, 68, 68, 0.08)",
-          border: "1px solid rgba(239, 68, 68, 0.2)",
-        },
-        standardWarning: {
-          backgroundColor: "rgba(245, 158, 11, 0.08)",
-          border: "1px solid rgba(245, 158, 11, 0.2)",
-        },
-        standardSuccess: {
-          backgroundColor: "rgba(34, 197, 94, 0.08)",
-          border: "1px solid rgba(34, 197, 94, 0.2)",
-        },
-        standardInfo: {
-          backgroundColor: "rgba(99, 102, 241, 0.08)",
-          border: "1px solid rgba(99, 102, 241, 0.2)",
+          variants: [
+            {
+              props: { severity: "error" },
+              style: {
+                backgroundColor: "rgba(239, 68, 68, 0.08)",
+                border: "1px solid rgba(239, 68, 68, 0.2)",
+              },
+            },
+            {
+              props: { severity: "warning" },
+              style: {
+                backgroundColor: "rgba(245, 158, 11, 0.08)",
+                border: "1px solid rgba(245, 158, 11, 0.2)",
+              },
+            },
+            {
+              props: { severity: "success" },
+              style: {
+                backgroundColor: "rgba(34, 197, 94, 0.08)",
+                border: "1px solid rgba(34, 197, 94, 0.2)",
+              },
+            },
+            {
+              props: { severity: "info" },
+              style: {
+                backgroundColor: "rgba(99, 102, 241, 0.08)",
+                border: "1px solid rgba(99, 102, 241, 0.2)",
+              },
+            },
+          ],
         },
       },
     },

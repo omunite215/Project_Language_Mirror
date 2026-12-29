@@ -99,8 +99,10 @@ export default function ConversationPanel({ messages, isLoading, languageFlag }:
       >
         <Typography
           variant="subtitle2"
-          color="text.secondary"
-          sx={{ fontSize: { xs: "0.75rem", sm: "0.875rem" } }}
+          sx={{
+            color: "text.secondary",
+            fontSize: { xs: "0.75rem", sm: "0.875rem" },
+          }}
         >
           Conversation • {messages.length} message{messages.length !== 1 ? "s" : ""}
         </Typography>
@@ -131,13 +133,32 @@ export default function ConversationPanel({ messages, isLoading, languageFlag }:
               py: 8,
             }}
           >
-            <Typography className="float-icon" variant="h1" sx={{ fontSize: 64, opacity: 0.8 }}>
+            <Typography
+              className="float-icon"
+              variant="h1"
+              component="div"
+              aria-hidden
+              sx={{ fontSize: 64, opacity: 0.8 }}
+            >
               🎤
             </Typography>
-            <Typography variant="h6" color="text.secondary" textAlign="center">
+            <Typography
+              variant="h6"
+              sx={{
+                color: "text.secondary",
+                textAlign: "center",
+              }}
+            >
               Start speaking to begin your lesson
             </Typography>
-            <Typography variant="body2" color="text.secondary" textAlign="center" maxWidth={300}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+                textAlign: "center",
+                maxWidth: 300,
+              }}
+            >
               Your tutor is ready to help you practice. Tap the microphone and say something in your
               target language!
             </Typography>

@@ -117,12 +117,10 @@ export const startConversation = (
 
   const formData = new FormData();
   formData.append("audio", audioBlob, "recording.webm");
+  // Sent in the body so conversations stay out of URLs and access logs
+  formData.append("history", JSON.stringify(history.slice(-2)));
 
-  const params = new URLSearchParams({
-    language,
-    dialect,
-    history: JSON.stringify(history),
-  });
+  const params = new URLSearchParams({ language, dialect });
 
   console.log("🎤 Starting conversation:", { language, dialect, audioSize: audioBlob.size });
 
@@ -137,7 +135,11 @@ export const startConversation = (
       if (!response.ok) {
         const errorText = await response.text();
         console.error("❌ Response error:", errorText);
-        throw new Error(`Request failed: ${response.status} - ${errorText}`);
+        throw new Error(
+          response.status === 429
+            ? "Too many requests. Please wait a minute and try again."
+            : "Something went wrong. Please try again.",
+        );
       }
       if (!response.body) throw new Error("No response body");
 
@@ -186,7 +188,7 @@ export const startConversation = (
                     handlers.onError?.(data.message);
                     break;
                 }
-              } catch (e) {
+              } catch {
                 console.warn("Failed to parse event data:", dataStr);
               }
               i++; // Skip the data line we just processed
@@ -207,7 +209,7 @@ export const startConversation = (
                 console.error("❌ Error message:", data.message);
                 handlers.onError?.(data.message);
               }
-            } catch (e) {
+            } catch {
               console.warn("Failed to parse data:", dataStr);
             }
           }

@@ -2,7 +2,7 @@
 
 import { useRef, useEffect } from "react";
 import { Box, Typography, IconButton, useTheme } from "@mui/material";
-import { Close, ErrorOutline, WarningAmber, Refresh } from "@mui/icons-material";
+import { Close, ErrorOutlineOutlined, WarningAmber, Refresh } from "@mui/icons-material";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
@@ -182,7 +182,7 @@ export default function ErrorToast({
             }}
           >
             {type === "error" ? (
-              <ErrorOutline sx={{ color: color.icon }} />
+              <ErrorOutlineOutlined sx={{ color: color.icon }} />
             ) : (
               <WarningAmber sx={{ color: color.icon }} />
             )}
@@ -190,10 +190,22 @@ export default function ErrorToast({
 
           {/* Content */}
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+            <Typography
+              variant="subtitle2"
+              sx={{
+                fontWeight: 600,
+                color: "text.primary",
+              }}
+            >
               {title}
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+                mt: 0.5,
+              }}
+            >
               {description}
             </Typography>
 

@@ -127,18 +127,28 @@ export default function TutorCard({ language, dialect, languageFlag, isActive }:
 
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.5 }}>
-          <Typography variant="h6" fontWeight={700}>
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 700,
+            }}
+          >
             {greeting?.tutor_name}
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+            }}
+          >
             • {greeting?.region}
           </Typography>
         </Box>
 
         <Typography
           variant="body2"
-          color="text.secondary"
           sx={{
+            color: "text.secondary",
             mb: 2,
             display: "-webkit-box",
             WebkitLineClamp: 2,
@@ -160,10 +170,20 @@ export default function TutorCard({ language, dialect, languageFlag, isActive }:
           }}
         >
           <Box sx={{ flex: 1 }}>
-            <Typography variant="body2" fontWeight={500}>
+            <Typography
+              variant="body2"
+              sx={{
+                fontWeight: 500,
+              }}
+            >
               {greeting?.greeting_native}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
+            <Typography
+              variant="caption"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               {greeting?.greeting_english}
             </Typography>
           </Box>

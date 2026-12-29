@@ -228,8 +228,9 @@ export default function Home() {
             <Typography
               ref={titleRef}
               variant="h5"
-              fontWeight={800}
+              component="h1"
               sx={{
+                fontWeight: 800,
                 fontSize: { xs: "1.1rem", sm: "1.25rem", md: "1.5rem" },
                 background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
                 WebkitBackgroundClip: "text",
@@ -355,14 +356,22 @@ export default function Home() {
                   border: `1px solid ${theme.palette.primary.main}20`,
                 }}
               >
-                <Typography variant="caption" color="primary.main" fontWeight={600}>
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: "primary.main",
+                    fontWeight: 600,
+                  }}
+                >
                   💡 Quick Tips
                 </Typography>
                 <Typography
                   variant="caption"
-                  color="text.secondary"
-                  display="block"
-                  sx={{ mt: 0.5 }}
+                  sx={{
+                    color: "text.secondary",
+                    display: "block",
+                    mt: 0.5,
+                  }}
                 >
                   Speak naturally in {languages?.[language]?.name || "your target language"}. Your
                   tutor will correct mistakes and help you improve!

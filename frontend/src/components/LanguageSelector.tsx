@@ -135,10 +135,21 @@ export default function LanguageSelector({ selectedLanguage, selectedDialect, on
             {currentLang?.flag}
           </Typography>
           <Box sx={{ textAlign: "left" }}>
-            <Typography variant="body2" fontWeight={600} color="text.primary">
+            <Typography
+              variant="body2"
+              sx={{
+                fontWeight: 600,
+                color: "text.primary",
+              }}
+            >
               {currentLang?.name || "Select Language"}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
+            <Typography
+              variant="caption"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               {currentDialect?.name} • {currentDialect?.region}
             </Typography>
           </Box>
@@ -166,8 +177,12 @@ export default function LanguageSelector({ selectedLanguage, selectedDialect, on
           >
             <Typography
               variant="overline"
-              color="text.secondary"
-              sx={{ px: 1, mb: 1.5, display: "block" }}
+              sx={{
+                color: "text.secondary",
+                px: 1,
+                mb: 1.5,
+                display: "block",
+              }}
             >
               {step === "language"
                 ? "Choose Language"
@@ -219,7 +234,12 @@ export default function LanguageSelector({ selectedLanguage, selectedDialect, on
                       </Typography>
                     )}
                     <Box sx={{ flex: 1 }}>
-                      <Typography variant="body1" fontWeight={600}>
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          fontWeight: 600,
+                        }}
+                      >
                         {isLanguage ? lang.name : dialect.name}
                       </Typography>
                       {!isLanguage && (

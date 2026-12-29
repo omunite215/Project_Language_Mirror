@@ -138,7 +138,12 @@ export default function ThemeToggle() {
                 }}
               >
                 {m.icon}
-                <Typography variant="body2" fontWeight={500}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    fontWeight: 500,
+                  }}
+                >
                   {m.label}
                 </Typography>
               </IconButton>

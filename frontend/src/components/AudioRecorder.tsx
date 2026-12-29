@@ -392,9 +392,12 @@ export default function AudioRecorder({
       <Typography
         ref={statusTextRef}
         variant="body1"
-        fontWeight={500}
-        color="text.secondary"
-        sx={{ minHeight: 24, textAlign: "center" }}
+        sx={{
+          fontWeight: 500,
+          color: "text.secondary",
+          minHeight: 24,
+          textAlign: "center",
+        }}
       >
         {getStatusText()}
       </Typography>

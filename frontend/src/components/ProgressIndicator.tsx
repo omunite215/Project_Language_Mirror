@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import { Box, Typography, useTheme } from "@mui/material";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -154,7 +154,13 @@ export default function ProgressIndicator({ step, message, progress, visible }: 
 
       {/* Message */}
       <Box ref={messageRef}>
-        <Typography variant="body2" color="text.secondary" fontWeight={500}>
+        <Typography
+          variant="body2"
+          sx={{
+            color: "text.secondary",
+            fontWeight: 500,
+          }}
+        >
           {message}
         </Typography>
       </Box>

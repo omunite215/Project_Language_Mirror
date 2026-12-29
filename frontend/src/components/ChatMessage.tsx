@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import { Box, Typography, Paper, Avatar, Chip, useTheme, IconButton } from "@mui/material";
 import { VolumeUp, Person, AutoAwesome } from "@mui/icons-material";
 import { useGSAP } from "@gsap/react";
@@ -107,7 +107,13 @@ export default function ChatMessage({
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
         {/* Tutor name */}
         {!isUser && tutorName && (
-          <Typography variant="caption" color="text.secondary" fontWeight={600}>
+          <Typography
+            variant="caption"
+            sx={{
+              color: "text.secondary",
+              fontWeight: 600,
+            }}
+          >
             {tutorName} • {tutorRegion}
           </Typography>
         )}
@@ -186,10 +192,22 @@ export default function ChatMessage({
               border: `1px solid ${theme.palette.error.main}30`,
             }}
           >
-            <Typography variant="body2" color="error.main" fontWeight={500}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "error.main",
+                fontWeight: 500,
+              }}
+            >
               💡 Correction
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+                mt: 0.5,
+              }}
+            >
               {content.correction}
             </Typography>
           </Box>
@@ -219,10 +237,22 @@ export default function ChatMessage({
               border: `1px solid ${theme.palette.primary.main}30`,
             }}
           >
-            <Typography variant="body2" color="primary.main" fontWeight={500}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "primary.main",
+                fontWeight: 500,
+              }}
+            >
               🎭 Cultural Note
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+                mt: 0.5,
+              }}
+            >
               {content.culturalNote}
             </Typography>
           </Box>
@@ -230,7 +260,13 @@ export default function ChatMessage({
 
         {/* Encouragement (tutor only) */}
         {!isUser && content.encouragement && (
-          <Typography variant="body2" color="success.main" fontWeight={500}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "success.main",
+              fontWeight: 500,
+            }}
+          >
             {content.encouragement}
           </Typography>
         )}

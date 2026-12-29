@@ -149,18 +149,20 @@ export default function NotFound() {
           <Box ref={textRef}>
             <Typography
               variant="h4"
-              fontWeight={700}
-              color="text.primary"
               gutterBottom
-              sx={{ fontSize: { xs: "1.5rem", sm: "2rem" } }}
+              sx={{
+                fontWeight: 700,
+                color: "text.primary",
+                fontSize: { xs: "1.5rem", sm: "2rem" },
+              }}
             >
               Lost in Translation
             </Typography>
 
             <Typography
               variant="body1"
-              color="text.secondary"
               sx={{
+                color: "text.secondary",
                 mb: 4,
                 maxWidth: 400,
                 mx: "auto",
@@ -204,7 +206,12 @@ export default function NotFound() {
                   }}
                 >
                   <span>{phrase.flag}</span>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      color: "text.secondary",
+                    }}
+                  >
                     {phrase.text}
                   </Typography>
                 </Box>
@@ -278,15 +285,24 @@ export default function NotFound() {
               mx: "auto",
             }}
           >
-            <Typography variant="body2" color="text.secondary" fontStyle="italic">
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+                fontStyle: "italic",
+              }}
+            >
               &ldquo;Even getting lost is part of the journey. Now let&apos;s get you back on
               track!&rdquo;
             </Typography>
             <Typography
               variant="caption"
-              color="primary.main"
-              fontWeight={600}
-              sx={{ display: "block", mt: 1 }}
+              sx={{
+                color: "primary.main",
+                fontWeight: 600,
+                display: "block",
+                mt: 1,
+              }}
             >
               — Sofia, your Italian tutor 🇮🇹
             </Typography>
